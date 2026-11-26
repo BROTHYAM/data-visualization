@@ -121,12 +121,9 @@ function renderCart() {
 function renderTotal() {
   totalEl.textContent = formatPrice(calculateTotal());
 }
-
 function render() {
   renderCatalog();
   renderCart();
   renderTotal();
 }
-
-// Start the app by rendering initial state
 render();
