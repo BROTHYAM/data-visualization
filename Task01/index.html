@@ -64,8 +64,7 @@
     </div>
 
     <script>
-        // --- 1. Mathematical Function Definitions ---
-        // Map the select options to actual JS functions
+        // Mathematical Function Definitions
         const functions = {
             'x^2': (x) => x * x,
             'sin(x)': (x) => Math.sin(x),
@@ -73,15 +72,12 @@
             '1/x': (x) => 1 / x
         };
 
-        // --- 2. Numerical Methods Implementation ---
-
         /**
          * Trapezoidal Rule
-         * @param {Function} f - The function to integrate
-         * @param {Number} a - Lower limit
-         * @param {Number} b - Upper limit
-         * @param {Number} n - Number of sub-intervals
-         * @returns {Number} Approximation of the integral
+         * f - The function to integrate
+         * a - Lower limit
+         * b - Upper limit
+         * n - Number of sub-intervals
          */
         function trapezoidal(f, a, b, n) {
             const h = (b - a) / n;
@@ -96,11 +92,11 @@
 
         /**
          * Simpson's 1/3 Rule
-         * @param {Function} f - The function to integrate
-         * @param {Number} a - Lower limit
-         * @param {Number} b - Upper limit
-         * @param {Number} n - Number of sub-intervals (must be even)
-         * @returns {Number} Approximation of the integral
+         * f - The function to integrate
+         * a - Lower limit
+         * b - Upper limit
+         * n - Number of sub-intervals (must be even)
+         * Returns the approximation of the integral
          */
         function simpson(f, a, b, n) {
             // Simpson's rule requires n to be even
@@ -124,16 +120,13 @@
             return (h / 3) * sum;
         }
 
-        // --- 3. Automated Step Size Selection (Point 5) ---
-        
         /**
-         * Automatically calculates the integral by increasing n until desired precision is reached.
-         * @param {Function} method - The method function (trapezoidal or simpson)
-         * @param {Function} f - The mathematical function
-         * @param {Number} a - Lower limit
-         * @param {Number} b - Upper limit
-         * @param {Number} tolerance - Maximum allowed error (e.g., 1e-6)
-         * @returns {Object} { value, n }
+         * Calculates the integral by increasing n until desired precision is reached.
+         * method - The method function (trapezoidal or simpson)
+         * f - The mathematical function
+         * a - Lower limit
+         * b - Upper limit
+         * Returns an object { value, n }
          */
         function integrateAutomatically(method, f, a, b, tolerance = 1e-6) {
             let n = 2; // Start with a small even n
@@ -156,8 +149,7 @@
         }
 
 
-        // --- 4. User Interface Logic (Point 22) ---
-
+        // Calculate integral based on user input
         function calculateIntegral() {
             // Get values from inputs
             const funcKey = document.getElementById('functionSelect').value;
